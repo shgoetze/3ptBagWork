@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>ArcLab — Modular 3-Point Practice Tracker</title>
+    <meta name="theme-color" content="#090e1a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ArcLab 3P" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+    <link rel="stylesheet" href="src/styles/main.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand" data-nav="dashboard">
+        <div class="brand-mark">3P</div>
+        <div class="brand-text">
+          <strong>ArcLab</strong>
+          <span>Modular 3-Point Practice Tracker</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-btn is-active" data-nav="dashboard">3PT Dashboard</button>
+        <button class="nav-btn" data-nav="builder">Workout Builder</button>
+        <button class="nav-btn" data-nav="runner">
+          <span id="navLiveDot" class="live-dot"></span>
+          Court Runner
+        </button>
+        <button class="nav-btn" data-nav="history">History & Data</button>
+      </nav>
+    </header>
+
+    <main id="appRoot"></main>
+    <div id="modalRoot"></div>
+    <div id="toastContainer" aria-live="polite"></div>
+
+    <!-- Modular Application Scripts (works both via HTTP server and direct file:// open) -->
+    <script defer src="src/data/defaultMiniSets.js"></script>
+    <script defer src="src/data/sampleSessions.js"></script>
+    <script defer src="src/state/store.js"></script>
+    <script defer src="src/components/courtSvg.js"></script>
+    <script defer src="src/components/charts.js"></script>
+    <script defer src="src/components/dashboardView.js"></script>
+    <script defer src="src/components/builderView.js"></script>
+    <script defer src="src/components/runnerView.js"></script>
+    <script defer src="src/components/historyView.js"></script>
+    <script defer src="src/components/app.js"></script>
+    <script>
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
